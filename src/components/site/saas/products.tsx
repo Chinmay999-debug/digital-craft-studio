@@ -8,11 +8,11 @@ import { useInView } from "../Reveal";
 const HEALVO_URL = "https://healvo.in/";
 const HEALVO_TRIAL_URL = "https://app.healvo.in/";
 
-// Native aspect ratio of healvoIntro.mp4 (832x464); reserve the box at that
+// Native aspect ratio of healvo-demo.mp4 (832x464); reserve the box at that
 // ratio to prevent layout shift when the video mounts.
 const VIDEO_ASPECT = "832 / 464";
-const POSTER_WEBP = "/healvoIntro-poster.webp";
-const POSTER_JPG = "/healvoIntro-poster.jpg";
+const POSTER_WEBP = "/healvo-demo-poster.webp";
+const POSTER_JPG = "/healvo-demo-poster.jpg";
 
 function HealvoIntroVideo() {
   // Don't mount <video> until the card is in (or near) the viewport. A poster
@@ -41,7 +41,7 @@ function HealvoIntroVideo() {
       {visible ? (
         <video
           ref={videoRef}
-          src="/healvoIntro.mp4"
+          src="/healvo-demo.mp4"
           poster={POSTER_WEBP}
           autoPlay
           loop
