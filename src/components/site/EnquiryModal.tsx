@@ -30,8 +30,7 @@ const EnquiryDialog = lazy(() => import("./EnquiryDialog"));
 export const ENQUIRY_FORMSPREE_ENDPOINT = "https://formspree.io/f/mgawznvr";
 export const ENQUIRY_MODAL_DESCRIPTION_ID = "enquiry-modal-description";
 
-const WHATSAPP_NUMBER = "917425044822";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+const WHATSAPP_URL = "https://wa.me/917425044822";
 const CALL_URL = "tel:+917425044822";
 
 const PROJECT_TYPES = [
@@ -63,12 +62,6 @@ export type EnquiryPreset = {
   price?: string;
   addons?: string[];
 };
-
-function buildWhatsAppUrl(fields: [string, string | undefined][]) {
-  const lines = fields.filter(([, v]) => v && v.trim()).map(([k, v]) => `*${k}:* ${v!.trim()}`);
-  const text = ["*New project enquiry (startupsetup.in)*", "", ...lines].join("\n");
-  return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
-}
 
 type FormState = {
   name: string;
@@ -188,7 +181,6 @@ function EnquiryFormBody({
   );
   // Fixed-price packages already state the price, so we don't ask for a budget.
   const askBudget = !preset?.price;
-  const [whatsappUrl, setWhatsappUrl] = useState(WHATSAPP_URL);
   const [status, setStatusState] = useState<Status>("idle");
   const setStatus = (s: Status) => {
     setStatusState(s);
@@ -234,22 +226,6 @@ function EnquiryFormBody({
       source: preset ? `Pricing: ${preset.service}` : "General enquiry",
     };
 
-    // Send the enquiry to WhatsApp as a pre-filled message. Opened synchronously
-    // inside the submit handler so popup blockers allow it.
-    const waUrl = buildWhatsAppUrl([
-      ["Name", form.name],
-      ["Business", form.business],
-      ["Email", form.email],
-      ["Phone", form.phone],
-      ["Service", form.project_type],
-      ["Package price", preset?.price],
-      ["Add-ons", addons],
-      ["Budget", budget],
-      ["Details", form.project_details],
-    ]);
-    setWhatsappUrl(waUrl);
-    window.open(waUrl, "_blank", "noopener,noreferrer");
-
     setStatus("submitting");
     try {
       const res = await fetch(ENQUIRY_FORMSPREE_ENDPOINT, {
@@ -274,20 +250,9 @@ function EnquiryFormBody({
             id={modal ? ENQUIRY_MODAL_DESCRIPTION_ID : undefined}
             className="text-sm leading-relaxed text-muted-foreground"
           >
-            We've received your project details and opened WhatsApp with them filled in. Tap send in
-            WhatsApp so it reaches us directly. We typically reply within one business day.
+            We've received your project details and will get back to you, typically within one
+            business day.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
-            >
-              <SiWhatsapp className="size-4" />
-              Send details on WhatsApp
-            </a>
-          </div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -491,18 +456,14 @@ function EnquiryFormBody({
             type={progressive && !expanded ? "button" : "submit"}
             onClick={progressive && !expanded ? () => setExpanded(true) : undefined}
             disabled={status === "submitting"}
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-whatsapp px-5 py-3 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5 hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
             {status === "submitting" ? (
               "Sending…"
             ) : (
               <>
                 Send project enquiry
-                {progressive ? (
-                  <SiWhatsapp className="size-4" />
-                ) : (
-                  <span className="transition-transform group-hover:translate-x-0.5">→</span>
-                )}
+                <span className="transition-transform group-hover:translate-x-0.5">→</span>
               </>
             )}
           </button>
