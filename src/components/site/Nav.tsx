@@ -6,14 +6,11 @@ import { cn } from "@/lib/utils";
 const links = [
   ["Home", "/"],
   ["Services", "/services"],
-  ["Work", "/work"],
-  ["Process", "/process"],
-  ["Why Us", "/why-us"],
   ["Pricing", "/pricing"],
-  ["FAQ", "/faq"],
+  ["SaaS", "/saas"],
 ] as const;
 
-export function Nav() {
+export function Nav({ solid = false }: { solid?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const openEnquiry = useEnquiryModal();
@@ -29,7 +26,7 @@ export function Nav() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
+        scrolled || solid
           ? "border-b border-border bg-ivory/85 backdrop-blur-md"
           : "border-b border-transparent",
       )}
@@ -39,13 +36,17 @@ export function Nav() {
           <span className="text-[15px] font-semibold tracking-tight">Startup Setup</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-2 lg:flex">
           {links.map(([label, to]) => (
             <Link
               key={label}
               to={to}
-              className="relative text-[13px] text-muted-foreground transition-colors hover:text-ink"
+              className="group relative isolate overflow-hidden rounded-full px-4 py-2 text-[13px] text-muted-foreground transition-colors duration-300 hover:text-ink-fg"
             >
+              <span
+                aria-hidden
+                className="absolute inset-0 -z-10 scale-x-50 scale-y-0 rounded-full bg-ink opacity-0 transition-all duration-300 ease-out group-hover:scale-100 group-hover:opacity-100"
+              />
               {label}
             </Link>
           ))}
@@ -54,7 +55,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={openEnquiry}
+            onClick={() => openEnquiry()}
             className="group hidden items-center gap-2 rounded-md bg-ink px-4 py-2 text-[13px] font-medium text-ink-fg transition-colors hover:bg-brand sm:inline-flex"
           >
             Start a project
@@ -81,8 +82,12 @@ export function Nav() {
                 key={label}
                 to={to}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-2.5 text-sm text-muted-foreground hover:bg-ivory-3 hover:text-ink"
+                className="group relative isolate overflow-hidden rounded-md px-3 py-2.5 text-sm text-muted-foreground transition-colors duration-300 hover:text-ink-fg active:text-ink-fg"
               >
+                <span
+                  aria-hidden
+                  className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100 group-active:scale-x-100"
+                />
                 {label}
               </Link>
             ))}

@@ -33,7 +33,7 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <div className="min-h-screen bg-ivory">
-      <Nav />
+      <Nav solid />
       <main>
         <WhatWeBuild headingLevel="h1" />
       </main>

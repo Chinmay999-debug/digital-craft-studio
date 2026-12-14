@@ -10,21 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesRouteImport } from './routes/services'
-import { Route as WhyUsRouteImport } from './routes/why-us'
-import { Route as WorkRouteImport } from './routes/work'
+import { Route as SaasIndexRouteImport } from './routes/saas.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -32,80 +24,49 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProcessRoute = ProcessRouteImport.update({
-  id: '/process',
-  path: '/process',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WhyUsRoute = WhyUsRouteImport.update({
-  id: '/why-us',
-  path: '/why-us',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkRoute = WorkRouteImport.update({
-  id: '/work',
-  path: '/work',
+const SaasIndexRoute = SaasIndexRouteImport.update({
+  id: '/saas/',
+  path: '/saas/',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/faq': typeof FaqRoute
   '/pricing': typeof PricingRoute
-  '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
-  '/why-us': typeof WhyUsRoute
-  '/work': typeof WorkRoute
+  '/saas/': typeof SaasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/faq': typeof FaqRoute
   '/pricing': typeof PricingRoute
-  '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
-  '/why-us': typeof WhyUsRoute
-  '/work': typeof WorkRoute
+  '/saas': typeof SaasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/faq': typeof FaqRoute
   '/pricing': typeof PricingRoute
-  '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
-  '/why-us': typeof WhyUsRoute
-  '/work': typeof WorkRoute
+  '/saas/': typeof SaasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    '/' | '/faq' | '/pricing' | '/process' | '/services' | '/why-us' | '/work'
+  fullPaths: '/' | '/pricing' | '/services' | '/saas/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/faq' | '/pricing' | '/process' | '/services' | '/why-us' | '/work'
-  id:
-    | '__root__'
-    | '/'
-    | '/faq'
-    | '/pricing'
-    | '/process'
-    | '/services'
-    | '/why-us'
-    | '/work'
+  to: '/' | '/pricing' | '/services' | '/saas'
+  id: '__root__' | '/' | '/pricing' | '/services' | '/saas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  FaqRoute: typeof FaqRoute
   PricingRoute: typeof PricingRoute
-  ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
-  WhyUsRoute: typeof WhyUsRoute
-  WorkRoute: typeof WorkRoute
+  SaasIndexRoute: typeof SaasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -117,25 +78,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/process': {
-      id: '/process'
-      path: '/process'
-      fullPath: '/process'
-      preLoaderRoute: typeof ProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -145,18 +92,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/why-us': {
-      id: '/why-us'
-      path: '/why-us'
-      fullPath: '/why-us'
-      preLoaderRoute: typeof WhyUsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work': {
-      id: '/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof WorkRouteImport
+    '/saas/': {
+      id: '/saas/'
+      path: '/saas'
+      fullPath: '/saas/'
+      preLoaderRoute: typeof SaasIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -164,12 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  FaqRoute: FaqRoute,
   PricingRoute: PricingRoute,
-  ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,
-  WhyUsRoute: WhyUsRoute,
-  WorkRoute: WorkRoute,
+  SaasIndexRoute: SaasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

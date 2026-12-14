@@ -79,12 +79,22 @@ const orgJsonLd = {
   "@type": "Organization",
   name: "Startup Setup",
   url: "https://startupsetup.in/",
+  logo: "https://startupsetup.in/apple-touch-icon.png",
   description:
     "Startup Setup is a digital product studio building custom websites, business software, automation and AI-powered systems for growing businesses.",
   sameAs: [
     "https://www.instagram.com/startupsetup.in",
     "https://www.facebook.com/profile.php?id=61577756885015",
   ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Startup Setup",
+  url: "https://startupsetup.in/",
+  publisher: { "@type": "Organization", name: "Startup Setup" },
+  inLanguage: "en-IN",
 };
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -99,9 +109,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Startup Setup is a digital product studio building custom websites, business software, automation and AI-powered systems for growing businesses.",
       },
       { name: "author", content: "Startup Setup" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "theme-color", content: "#0f0f0f" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Startup Setup" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: "https://startupsetup.in/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://startupsetup.in/og-image.png" },
       { "script:ld+json": orgJsonLd },
+      { "script:ld+json": websiteJsonLd },
     ],
     links: [
       {
@@ -112,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@700&display=swap",
       },
       { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico`, type: "image/x-icon" },
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },

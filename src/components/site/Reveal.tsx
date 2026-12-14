@@ -3,7 +3,11 @@ import { cn } from "@/lib/utils";
 
 export function useInView<T extends HTMLElement>(threshold = 0.18) {
   const ref = useRef<T | null>(null);
-  const [visible, setVisible] = useState(false);
+  // null until measured on the client: the server renders no data-visible
+  // attribute, so reveal content is visible by default (see styles.css). Only
+  // once we have measured do we commit to true (show) or false (hide, then
+  // reveal on scroll), so content is never hidden unless this effect is live.
+  const [visible, setVisible] = useState<boolean | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -16,6 +20,9 @@ export function useInView<T extends HTMLElement>(threshold = 0.18) {
       setVisible(true);
       return;
     }
+
+    // Below the fold: hide now (off-screen, so no visible flicker), reveal on scroll.
+    setVisible(false);
 
     const io = new IntersectionObserver(
       (entries) => {

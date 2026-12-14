@@ -1,7 +1,7 @@
 import { SiFacebook, SiInstagram, SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { Mail, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { useEnquiryModal } from "./EnquiryModal";
+import { InlineEnquiryForm } from "./EnquiryModal";
 import { Reveal } from "./Reveal";
 
 const contactLinks = [
@@ -38,56 +38,37 @@ const contactLinks = [
 ] as const;
 
 export function FinalCta() {
-  const openEnquiry = useEnquiryModal();
   return (
-    <section id="contact" className="relative overflow-hidden bg-ink py-24 text-ink-fg lg:py-28">
+    <section
+      id="contact"
+      className="defer-paint relative overflow-hidden bg-ink py-24 text-ink-fg lg:py-28"
+    >
+      <div className="pointer-events-none absolute inset-0 atmosphere-ink" />
       <div className="pointer-events-none absolute inset-0 grid-lines-dark opacity-70" />
       <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-brand/20 blur-[100px]" />
       <div className="relative mx-auto max-w-[1600px] px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <Reveal>
             <span className="label-mono text-brand">Start a project</span>
-            <h2 className="headline mt-5 max-w-3xl text-[2.0625rem] sm:text-[clamp(2.2rem,4vw,3.8rem)]">
+            <h2 className="headline display-xl mt-5 max-w-3xl">
               Let's build software your business deserves.
             </h2>
             <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-ink-muted">
               Tell us what you're trying to improve. We'll figure out the right digital system for
               it.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={openEnquiry}
-                className="group inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
-              >
-                Start your project
-                <span className="transition-transform group-hover:translate-x-0.5">→</span>
-              </button>
-              <Link
-                to="/work"
+            <div className="mt-8">
+              <a
+                href="#work"
                 className="inline-flex items-center gap-2 rounded-md border border-ink-line px-5 py-3 text-sm font-medium text-ink-fg transition-colors hover:bg-ink-2"
               >
                 View our work
-              </Link>
+              </a>
             </div>
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="grid gap-px overflow-hidden rounded-xl border border-ink-line bg-ink-line">
-              {[
-                ["Websites", "₹19,999"],
-                ["Website + GBP", "₹24,999"],
-                ["Custom software", "Scoped around your business"],
-              ].map(([k, v]) => (
-                <div
-                  key={k}
-                  className="flex items-center justify-between bg-ink px-5 py-4 transition-colors hover:bg-ink-2"
-                >
-                  <span className="text-sm">{k}</span>
-                  <span className="font-mono text-[11px] text-ink-muted">{v}</span>
-                </div>
-              ))}
-            </div>
+            <InlineEnquiryForm />
           </Reveal>
         </div>
 
@@ -95,7 +76,7 @@ export function FinalCta() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-6">
             <div className="flex flex-wrap items-center gap-5">
               <span className="text-sm font-medium tracking-tight">Startup Setup</span>
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-1">
                 {contactLinks.map(({ label, href, icon: Icon, external }) => (
                   <a
                     key={label}
@@ -103,7 +84,7 @@ export function FinalCta() {
                     aria-label={label}
                     title={label}
                     {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className="text-ink-muted transition-colors hover:text-ink-fg"
+                    className="-my-2 inline-flex items-center justify-center rounded-md p-2 text-ink-muted transition-colors hover:text-ink-fg"
                   >
                     <Icon size={16} />
                   </a>

@@ -828,11 +828,11 @@ Pricing should have three options:
 
 WEBSITE
 
-Starting at ₹15,000
+Starting at ₹19,999
 
 WEBSITE + GOOGLE BUSINESS PROFILE
 
-₹20,000
+₹24,999
 
 CUSTOM SOFTWARE
 

@@ -3,7 +3,6 @@ import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { WhatWeBuild } from "@/components/site/WhatWeBuild";
 import { SelectedWork } from "@/components/site/SelectedWork";
-import { Process } from "@/components/site/Process";
 import { WhyUs } from "@/components/site/WhyUs";
 import { Pricing } from "@/components/site/Pricing";
 import { Faq } from "@/components/site/Faq";
@@ -44,11 +43,10 @@ function Index() {
       <Nav />
       <main>
         <Hero />
-        <WhatWeBuild />
+        <WhatWeBuild preview />
         <SelectedWork />
-        <Process />
         <WhyUs />
-        <Pricing />
+        <Pricing preview />
         <Faq />
         <FinalCta />
       </main>

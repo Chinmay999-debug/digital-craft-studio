@@ -19,6 +19,7 @@
 
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-healvo: "Poppins", "Helvetica Neue", Arial, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -53,25 +54,58 @@
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
   --color-live: var(--live);
+  --color-whatsapp: var(--whatsapp);
   --color-warn: var(--warn);
+  --color-meta: var(--meta);
+  --color-google-blue: var(--google-blue);
+  --color-google-red: var(--google-red);
+  --color-google-yellow: var(--google-yellow);
+  --color-google-green: var(--google-green);
+  --color-vendor: var(--vendor);
+  --color-vendor-2: var(--vendor-2);
+  --color-vendor-line: var(--vendor-line);
+  --color-vendor-red: var(--vendor-red);
+  --color-vendor-dim: var(--vendor-dim);
+  --color-vendor-mid: var(--vendor-mid);
+  --color-vendor-fg: var(--vendor-fg);
+  --color-healvo-navy: var(--healvo-navy);
+  --color-healvo-teal: var(--healvo-teal);
 }
 
 :root {
   --radius: 0.5rem;
 
-  --ivory: oklch(0.9643 0.007 88.64);
-  --ivory-2: oklch(0.9791 0.0041 91.45);
-  --ivory-3: oklch(0.9192 0.0141 88.69);
-  --ink: oklch(0.1823 0.0108 268.09);
-  --ink-2: oklch(0.2308 0.0143 266.95);
-  --ink-3: oklch(0.2849 0.0175 266.34);
+  --ivory: oklch(0.9611 0.0111 106);
+  --ivory-2: oklch(0.9777 0.0075 106);
+  --ivory-3: oklch(0.9201 0.0155 106);
+  --ink: oklch(0.2035 0.0287 160);
+  --ink-2: oklch(0.2535 0.0317 160);
+  --ink-3: oklch(0.3055 0.0337 160);
   --ink-line: oklch(1 0 0 / 10%);
   --ink-fg: oklch(0.9791 0.0041 91.45);
-  --ink-muted: oklch(0.6495 0.0174 266.22);
-  --brand: oklch(0.5526 0.2464 266.47);
-  --brand-soft: oklch(0.5526 0.2464 266.47 / 12%);
-  --live: oklch(0.7736 0.1497 166.44);
+  --ink-muted: oklch(0.7 0.0237 160);
+  --brand: oklch(0.8995 0.2223 128);
+  --brand-soft: oklch(0.8995 0.2223 128 / 18%);
+  --live: oklch(0.7736 0.1297 190);
+  --whatsapp: oklch(0.7435 0.1989 150.6);
   --warn: oklch(0.7266 0.1757 41.2);
+  /* Third-party brand colours, used only for the ad-platform logos in Pricing add-ons. */
+  --meta: oklch(0.58 0.2 258);
+  --google-blue: oklch(0.6 0.19 259);
+  --google-red: oklch(0.63 0.22 27);
+  --google-yellow: oklch(0.84 0.17 85);
+  --google-green: oklch(0.65 0.18 150);
+  /* "Four vendors" panel in Why Us: deliberately alarming, used nowhere else. */
+  --vendor: oklch(0.1668 0.0343 20);
+  --vendor-2: oklch(0.1394 0.0262 20);
+  --vendor-line: oklch(0.2606 0.0813 25);
+  --vendor-red: oklch(0.7051 0.1478 22);
+  --vendor-dim: oklch(0.6721 0.0871 20);
+  --vendor-mid: oklch(0.4521 0.1432 25);
+  --vendor-fg: oklch(0.8757 0.0426 20);
+  /* Healvo wordmark colours, from healvo.in (#0F223A, #0EA5B7). Used only by HealvoWordmark. */
+  --healvo-navy: oklch(0.2497 0.0523 255.2);
+  --healvo-teal: oklch(0.6615 0.112 208.7);
 
   --background: var(--ivory);
   --foreground: var(--ink);
@@ -80,7 +114,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: var(--ink);
   --primary: var(--brand);
-  --primary-foreground: oklch(0.9791 0.0041 91.45);
+  --primary-foreground: oklch(0.2035 0.0287 160);
   --secondary: oklch(0.9192 0.0141 88.69);
   --secondary-foreground: var(--ink);
   --muted: oklch(0.9192 0.0141 88.69);
@@ -89,8 +123,8 @@
   --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.1823 0.0108 268.09 / 12%);
-  --input: oklch(0.1823 0.0108 268.09 / 16%);
+  --border: oklch(0.2035 0.0287 160 / 12%);
+  --input: oklch(0.2035 0.0287 160 / 16%);
   --ring: var(--brand);
 }
 
@@ -111,26 +145,42 @@
     font-feature-settings: "ss01", "cv01";
   }
 
+  /*
+   * One fixed film-grain layer over the whole page. It is what stops every
+   * surface from reading as a flat fill: barely perceptible on ivory, giving
+   * the deep ink sections a sense of material. Alpha only, so it never shifts
+   * the palette; pointer-events: none keeps it out of the way.
+   */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
   ::selection {
     background: var(--color-brand);
-    color: var(--color-ink-fg);
+    color: var(--color-ink);
   }
 }
 
 /* --- utilities --- */
 
 @utility grid-lines {
-  background-image:
-    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-  background-size: 72px 72px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='170'%20viewBox='0%200%20400%20170'%20fill='none'%20stroke='rgba%2820%2C60%2C35%2C0.14%29'%20stroke-width='1'%3E%3Cpath%20d=%22M0%2020%20C%2060%2010%2C%20120%2030%2C%20200%2020%20S%20340%2010%2C%20400%2020%22%20/%3E%3Cpath%20d=%22M0%2042%20C%2060%2027%2C%20120%2057%2C%20200%2042%20S%20340%2027%2C%20400%2042%22%20/%3E%3Cpath%20d=%22M0%2064%20C%2060%2044%2C%20120%2084%2C%20200%2064%20S%20340%2044%2C%20400%2064%22%20/%3E%3Cpath%20d=%22M0%2086%20C%2060%2076%2C%20120%2096%2C%20200%2086%20S%20340%2076%2C%20400%2086%22%20/%3E%3Cpath%20d=%22M0%20108%20C%2060%2093%2C%20120%20123%2C%20200%20108%20S%20340%2093%2C%20400%20108%22%20/%3E%3Cpath%20d=%22M0%20130%20C%2060%20110%2C%20120%20150%2C%20200%20130%20S%20340%20110%2C%20400%20130%22%20/%3E%3Cpath%20d=%22M0%20152%20C%2060%20142%2C%20120%20162%2C%20200%20152%20S%20340%20142%2C%20400%20152%22%20/%3E%3C/svg%3E");
+  background-size: 400px 170px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 95%);
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 95%);
 }
 
 @utility grid-lines-dark {
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 5%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 5%) 1px, transparent 1px);
-  background-size: 72px 72px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='170'%20viewBox='0%200%20400%20170'%20fill='none'%20stroke='rgba%28190%2C240%2C60%2C0.14%29'%20stroke-width='1'%3E%3Cpath%20d=%22M0%2020%20C%2060%2010%2C%20120%2030%2C%20200%2020%20S%20340%2010%2C%20400%2020%22%20/%3E%3Cpath%20d=%22M0%2042%20C%2060%2027%2C%20120%2057%2C%20200%2042%20S%20340%2027%2C%20400%2042%22%20/%3E%3Cpath%20d=%22M0%2064%20C%2060%2044%2C%20120%2084%2C%20200%2064%20S%20340%2044%2C%20400%2064%22%20/%3E%3Cpath%20d=%22M0%2086%20C%2060%2076%2C%20120%2096%2C%20200%2086%20S%20340%2076%2C%20400%2086%22%20/%3E%3Cpath%20d=%22M0%20108%20C%2060%2093%2C%20120%20123%2C%20200%20108%20S%20340%2093%2C%20400%20108%22%20/%3E%3Cpath%20d=%22M0%20130%20C%2060%20110%2C%20120%20150%2C%20200%20130%20S%20340%20110%2C%20400%20130%22%20/%3E%3Cpath%20d=%22M0%20152%20C%2060%20142%2C%20120%20162%2C%20200%20152%20S%20340%20142%2C%20400%20152%22%20/%3E%3C/svg%3E");
+  background-size: 400px 170px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 95%);
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 95%);
 }
 
 @utility label-mono {
@@ -140,22 +190,135 @@
   text-transform: uppercase;
 }
 
+/*
+ * Defer paint and layout for below-fold sections. The browser skips work for
+ * off-screen descendants until they approach the viewport, which shortens LCP
+ * and first-interaction cost without any visual change. `contain-intrinsic-size`
+ * reserves a placeholder box to keep scrollbars stable before each section
+ * measures itself. Pair with a sensible fallback height per section.
+ */
+@utility defer-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 800px;
+}
+
 @utility headline {
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.03;
+  text-wrap: balance;
+}
+
+/*
+ * Display ramp. One source of truth so repeated heading roles stay identical.
+ * display-xl: the page's two editorial anchors (hero promise + closing CTA).
+ * heading-section: every section title; capped below display-xl so the
+ * opening headline reads as the apex at every width. The hero stays ~two
+ * lines on desktop — its column narrows to ~456px at the lg breakpoint, which
+ * holds a two-line H1 to ~41px, so the slope is tuned to that, not to 1440.
+ */
+@utility display-xl {
+  font-size: 1.875rem;
+  @media (width >= 40rem) {
+    font-size: clamp(2.1rem, 3.9vw, 3rem);
+  }
+}
+
+@utility heading-section {
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
 }
 
 @utility reveal {
-  opacity: 0;
-  transform: translateY(18px);
   transition:
     opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  &[data-visible="true"] {
+}
+
+/*
+ * Reveal content is visible by default: with no data-visible attribute — the
+ * server-rendered HTML, the static docs/ snapshot, crawlers and any no-JS
+ * visitor — every section shows in full. useInView stamps the attribute only
+ * after it has measured the element on the client, so content is hidden ahead
+ * of its reveal exclusively when the observer that brings it back is running.
+ * A failed or absent script can no longer hide the page.
+ */
+.reveal[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+ * Section atmosphere. Each surface gets a soft overhead light plus a quieter
+ * low corner pool, so it reads as a lit material instead of a bare fill. With
+ * the film grain above, this is what lifts the flat ivory and ink sections.
+ * Colors are existing tokens only; the grid motif stays reserved for the hero
+ * and the dark product sections.
+ */
+@utility atmosphere-ivory {
+  background-image:
+    radial-gradient(
+      62% 56% at 50% -8%,
+      color-mix(in oklch, var(--card) 72%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      48% 42% at 88% 112%,
+      color-mix(in oklch, var(--ivory-3) 55%, transparent),
+      transparent 72%
+    );
+}
+
+@utility atmosphere-ink {
+  background-image:
+    radial-gradient(
+      70% 55% at 50% -6%,
+      color-mix(in oklch, var(--ink-3) 65%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      50% 45% at 88% 112%,
+      color-mix(in oklch, var(--ink-2) 55%, transparent),
+      transparent 72%
+    );
+}
+
+/*
+ * Hero focal entrance. A single authored sequence: the headline column rises
+ * in staggered beats while the product deck settles up from a touch of scale.
+ * Pure CSS so it plays without JS and is safe to run on first paint.
+ */
+@keyframes ss-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
     opacity: 1;
     transform: none;
   }
+}
+
+@keyframes ss-rise-deck {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility hero-rise {
+  animation: ss-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility hero-deck-in {
+  animation: ss-rise-deck 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @utility shadow-panel {
@@ -208,8 +371,180 @@
   }
 }
 
+@keyframes ss-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes ss-glow {
+  0%,
+  100% {
+    border-color: oklch(0.8995 0.2223 128 / 18%);
+  }
+  50% {
+    border-color: oklch(0.8995 0.2223 128 / 38%);
+  }
+}
+
+/*
+ * Why Us "collapse into one": as the comparison scrolls to mid-viewport the
+ * vendor panel cools and its friction drains, while the module cards slide in
+ * from the vendor side and settle. Scroll-driven, CSS only. Without support
+ * (or with reduced motion) none of this applies and the static layout shows.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .od-stage {
+      view-timeline: --why block;
+    }
+    .od-vendor,
+    .od-bar,
+    .od-pct,
+    .od-line,
+    .od-module {
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      animation-fill-mode: both;
+      animation-timeline: --why;
+    }
+    .od-vendor {
+      animation-name: od-cool;
+      animation-range: cover 12% cover 40%;
+    }
+    .od-bar {
+      transform-origin: left center;
+      animation-name: od-drain;
+      animation-range: cover 18% cover 44%;
+    }
+    .od-pct {
+      animation-name: od-fade;
+      animation-range: cover 30% cover 44%;
+    }
+    .od-line {
+      animation-name: od-line;
+      animation-range: cover 15% cover 42%;
+    }
+    .od-module {
+      animation-name: od-arrive;
+      animation-range: cover calc(20% + var(--i, 0) * 3%) cover calc(36% + var(--i, 0) * 3%);
+    }
+  }
+}
+
+@keyframes od-cool {
+  to {
+    filter: saturate(0.35);
+  }
+}
+@keyframes od-drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes od-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes od-line {
+  from {
+    opacity: 0.15;
+  }
+}
+@keyframes od-arrive {
+  from {
+    opacity: 0.25;
+    transform: translateX(-28px) scale(0.97);
+  }
+}
+
+/*
+ * FAQ background glyphs: faint oversized mono "?" characters that drift a handful
+ * of px as the section scrolls through the viewport — some down, some up, so the
+ * field moves out of sync. Scroll-driven, CSS only — no JS timers. Without support
+ * (or under reduced motion) they simply sit still.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-drift,
+    .faq-drift-rev {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .faq-drift {
+      animation-name: faq-drift;
+    }
+    .faq-drift-rev {
+      animation-name: faq-drift-rev;
+    }
+  }
+}
+@keyframes faq-drift {
+  from {
+    transform: translateY(-24px);
+  }
+  to {
+    transform: translateY(24px);
+  }
+}
+@keyframes faq-drift-rev {
+  from {
+    transform: translateY(24px);
+  }
+  to {
+    transform: translateY(-24px);
+  }
+}
+
+@utility flicker-dot {
+  animation: ss-flicker 3.2s ease-in-out infinite;
+}
+
+@utility glow-border {
+  animation: ss-glow 7s ease-in-out infinite;
+}
+
 @utility live-dot {
   animation: ss-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ss-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  60% {
+    transform: translateY(-1px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ss-shine {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  22%,
+  100% {
+    transform: translateX(420%) skewX(-18deg);
+  }
+}
+
+@utility price-pop {
+  animation: ss-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@utility card-shine {
+  transform: translateX(-120%) skewX(-18deg);
+  animation: ss-shine 6s ease-in-out infinite;
 }
 
 @utility float-slow {
@@ -251,6 +586,30 @@
   animation: ss-step-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes flare-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes flare-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: rotate(6deg) scale(1.02);
+  }
+}
+
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -259,6 +618,38 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Decorative loops stop entirely. */
+  .live-dot,
+  .flicker-dot,
+  .glow-border,
+  .float-slow,
+  .card-shine,
+  .toast-pop,
+  [class*="animate-[flare-breathe"],
+  [class*="animate-[flare-twinkle"] {
+    animation: none !important;
+  }
+
+  /* Entrances and reveals resolve straight to their visible end state, with no
+     spatial movement. */
+  .hero-rise,
+  .hero-deck-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal[data-visible="false"],
+  .reveal[data-visible="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /*
+   * Everything else collapses to its final frame. State changes (tabs, the
+   * process bar, hover feedback) still happen — they just resolve instantly
+   * instead of tweening, so the feedback stays while the motion goes.
+   */
   *,
   *::before,
   *::after {
@@ -266,4 +657,13 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Lime is a fill colour: use dark text on it, and a deep green for brand-coloured text on light surfaces. */
+.bg-brand,
+.hover\:bg-brand:hover {
+  color: var(--ink);
+}
+:is(.bg-ivory, .bg-ivory-2, .bg-card) .text-brand {
+  color: oklch(0.45 0.13 140);
 }
