@@ -378,10 +378,10 @@ const customSoftwareProjects: Project[] = [
       "A custom portal for the team to manage loan applications, with automatic WhatsApp updates to customers on every status change.",
     visual: (
       <img
-        src={`${import.meta.env.BASE_URL}work/realfinserv-new.jpeg`}
+        src={`${import.meta.env.BASE_URL}work/realfinserv-new.webp`}
         alt="Realfinserv loan pipeline and status dashboard"
-        width={1600}
-        height={900}
+        width={1200}
+        height={675}
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover object-left-top"
@@ -404,10 +404,10 @@ const customSoftwareProjects: Project[] = [
       "A tool that reads bank statement PDFs and produces a structured summary of balances, credits, debits and detected EMI payments.",
     visual: (
       <img
-        src={`${import.meta.env.BASE_URL}work/ai-bank.jpeg`}
+        src={`${import.meta.env.BASE_URL}work/ai-bank.webp`}
         alt="AI Bank Statement Analyzer summary dashboard"
-        width={1600}
-        height={900}
+        width={1200}
+        height={675}
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover object-left-top"
@@ -425,10 +425,10 @@ const customSoftwareProjects: Project[] = [
       "A custom ERP for running solar installation projects from survey to commissioning.",
     visual: (
       <img
-        src={`${import.meta.env.BASE_URL}work/solar-erp.jpeg`}
+        src={`${import.meta.env.BASE_URL}work/solar-erp.webp`}
         alt="Solar Installation ERP dashboard"
-        width={1600}
-        height={900}
+        width={1200}
+        height={686}
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover object-left-top"
@@ -445,10 +445,10 @@ const customSoftwareProjects: Project[] = [
     description: "A custom payment gateway for accepting and tracking online payments.",
     visual: (
       <img
-        src={`${import.meta.env.BASE_URL}work/qivropay.jpeg`}
+        src={`${import.meta.env.BASE_URL}work/qivropay.webp`}
         alt="Qivropay payment gateway dashboard"
-        width={1600}
-        height={900}
+        width={1200}
+        height={686}
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover object-left-top"
@@ -465,10 +465,10 @@ const customSoftwareProjects: Project[] = [
     description: "An admin panel for adding and changing leads.",
     visual: (
       <img
-        src={`${import.meta.env.BASE_URL}work/acoflex-pvc-admin.jpeg`}
+        src={`${import.meta.env.BASE_URL}work/acoflex-pvc-admin.webp`}
         alt="Acoflex PVC admin panel for adding and changing leads"
-        width={1600}
-        height={900}
+        width={1200}
+        height={675}
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover object-left-top"
@@ -490,10 +490,10 @@ const saasProjects: Project[] = [
     description: "Dental clinic software.",
     visual: (
       <img
-        src={`${import.meta.env.BASE_URL}work/healvo.png`}
+        src={`${import.meta.env.BASE_URL}work/healvo.webp`}
         alt="Healvo dental clinic software"
-        width={1600}
-        height={900}
+        width={1200}
+        height={686}
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover object-left-top"

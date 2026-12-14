@@ -2,7 +2,8 @@ import { useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ENQUIRY_MODAL_DESCRIPTION_ID, EnquiryFormBody, type EnquiryPreset } from "./EnquiryModal";
+import { EnquiryFormBody } from "./EnquiryForm";
+import { ENQUIRY_MODAL_DESCRIPTION_ID, type EnquiryPreset } from "./EnquiryModal";
 
 type Status = "idle" | "submitting" | "success" | "error";
 

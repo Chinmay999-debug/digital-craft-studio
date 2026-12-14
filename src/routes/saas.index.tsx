@@ -26,7 +26,14 @@ export const Route = createFileRoute("/saas/")({
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: ogImage },
     ],
-    links: [{ rel: "canonical", href: siteUrl }],
+    links: [
+      { rel: "canonical", href: siteUrl },
+      // Poppins is only used by the Healvo wordmark, so it loads on this page alone.
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap",
+      },
+    ],
   }),
   component: SaasIndexPage,
 });

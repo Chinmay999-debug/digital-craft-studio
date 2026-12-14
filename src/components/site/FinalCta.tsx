@@ -1,8 +1,14 @@
 import { SiFacebook, SiInstagram, SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { Mail, Phone } from "lucide-react";
+import { lazy, Suspense } from "react";
 import { Link } from "@tanstack/react-router";
-import { InlineEnquiryForm } from "./EnquiryModal";
 import { Reveal } from "./Reveal";
+
+// The form (with its Radix Select) is code-split: SSR still renders it in the
+// HTML, and the client hydrates it once its chunk arrives, since it sits below the fold.
+const InlineEnquiryForm = lazy(() =>
+  import("./EnquiryForm").then((m) => ({ default: m.InlineEnquiryForm })),
+);
 
 const contactLinks = [
   {
@@ -68,7 +74,11 @@ export function FinalCta() {
           </Reveal>
 
           <Reveal delay={120}>
-            <InlineEnquiryForm />
+            <Suspense
+              fallback={<div className="min-h-[420px] rounded-xl border border-border bg-ivory" />}
+            >
+              <InlineEnquiryForm />
+            </Suspense>
           </Reveal>
         </div>
 

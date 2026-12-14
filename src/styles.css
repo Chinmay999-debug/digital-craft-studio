@@ -161,6 +161,14 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
+  /* The grain is invisible at phone/tablet sizes but a full-screen fixed layer
+     still has to be composited over every scroll and animation frame. */
+  @media (max-width: 1023px) {
+    body::before {
+      display: none;
+    }
+  }
+
   ::selection {
     background: var(--color-brand);
     color: var(--color-ink);
@@ -199,7 +207,9 @@
  */
 @utility defer-paint {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 800px;
+  /* "auto" remembers each section's real height once rendered, so sections
+     don't collapse back to the 800px guess (and jump the page) off-screen. */
+  contain-intrinsic-size: auto 1px auto 800px;
 }
 
 @utility headline {
@@ -319,6 +329,16 @@
 
 @utility hero-deck-in {
   animation: ss-rise-deck 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* On phones the hero headline is the largest element on screen: fading it in
+   from opacity 0 delayed the first meaningful paint (LCP) by ~0.8s. Show the
+   hero immediately there; desktop keeps the entrance animation. */
+@media (max-width: 1023px) {
+  .hero-rise,
+  .hero-deck-in {
+    animation: none;
+  }
 }
 
 @utility shadow-panel {

@@ -71,8 +71,10 @@ also excluded from Prettier).
   (pairs with the `.reveal` utility in `styles.css`).
 
 **Enquiry flow:** `EnquiryModal.tsx` provides `EnquiryModalProvider` (mounted in `__root.tsx`) and
-the `useEnquiryModal()` hook that every CTA calls to open the form. It posts to a **Formspree**
-endpoint defined in that file. There is no floating WhatsApp button (removed on purpose); WhatsApp
+the `useEnquiryModal()` hook that every CTA calls to open the form; pass an `EnquiryPreset`
+(`{ service, price?, addons? }`) to open it for a specific service (pricing cards do). The form
+itself lives in `EnquiryForm.tsx` (kept out of the main bundle: the dialog and `FinalCta` load it
+lazily) and posts to a **Formspree** endpoint defined there; responses go to email only. There is no floating WhatsApp button (removed on purpose); WhatsApp
 links live only inside the form. The form body (`EnquiryFormBody`) is shared by the popup and by
 `InlineEnquiryForm`, used in `FinalCta`: the inline variant (`modal={false}`) starts compact
 (name, business, email) and expands on first click, and omits the WhatsApp/Call row. Each instance
