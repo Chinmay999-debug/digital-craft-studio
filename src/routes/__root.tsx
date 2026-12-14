@@ -181,6 +181,39 @@ function RootComponent() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
+  useEffect(() => {
+    // Phones (iOS especially) "bounce" past the page edges and show the canvas
+    // colour there. The body is ivory, so pages ending on the dark footer showed
+    // a white strip below it. Near the bottom, paint the canvas with the last
+    // section's background; near the top, leave it ivory.
+    const root = document.documentElement;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = root.scrollHeight - window.innerHeight;
+      let color = "";
+      if (max > 0 && window.scrollY > max / 2) {
+        const sections = document.querySelectorAll("section");
+        const last = sections[sections.length - 1];
+        const bg = last ? getComputedStyle(last).backgroundColor : "";
+        if (bg && bg !== "transparent" && bg !== "rgba(0, 0, 0, 0)") color = bg;
+      }
+      if (root.style.backgroundColor !== color) root.style.backgroundColor = color;
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      root.style.backgroundColor = "";
+    };
+  }, [pathname]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <EnquiryModalProvider>
