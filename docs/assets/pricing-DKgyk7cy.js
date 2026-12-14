@@ -1,0 +1,1 @@
+import{E as e}from"./index-tYcOXB-S.js";import{r as t}from"./Reveal-BLndmxzF.js";import{t as n}from"./Pricing-f79b2PRn.js";var r=e();function i(){return(0,r.jsxs)(`div`,{className:`min-h-screen bg-ivory`,children:[(0,r.jsx)(t,{}),(0,r.jsx)(`main`,{children:(0,r.jsx)(n,{headingLevel:`h1`})})]})}export{i as component};

@@ -13,7 +13,7 @@ const faqs = [
   ],
   [
     "Can I see the private software you've built?",
-    "Systems like Saral Vidya and RealFinServ are private client systems, so we don't publish links. We can walk you through a demo on request.",
+    "Systems like the Acoflex PVC Admin Panel and AI Bank Statement Analyzer are private client systems, so we don't publish links. We can walk you through a demo on request.",
   ],
   [
     "How long does a project take?",
