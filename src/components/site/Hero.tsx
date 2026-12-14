@@ -79,7 +79,7 @@ export function Hero() {
           </div>
 
           <div className="hero-deck-in relative" style={{ animationDelay: "120ms" }}>
-            <div className="pointer-events-none absolute -inset-6 -z-10 rounded-3xl bg-brand/8 blur-2xl" />
+            <div className="pointer-events-none absolute -inset-6 -z-10 hidden rounded-3xl bg-brand/8 blur-2xl lg:block" />
             <HeroBuildAnimation className="lg:translate-y-2" />
           </div>
         </div>
