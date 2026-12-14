@@ -8,9 +8,15 @@ import { useInView } from "../Reveal";
 const HEALVO_URL = "https://healvo.in/";
 const HEALVO_TRIAL_URL = "https://app.healvo.in/";
 
-// Native aspect ratio of healvo-demo.mp4 (832x464); reserve the box at that
-// ratio to prevent layout shift when the video mounts.
+// Native aspect ratio of the walkthrough (832x464; the HD file is 1280x714, same
+// ratio); reserve the box at that ratio to prevent layout shift when it mounts.
 const VIDEO_ASPECT = "832 / 464";
+// The source is only 832px wide, which desktop stretches ~1.7x and looks soft.
+// Tablets/desktops get a lanczos-upscaled, lightly sharpened 1280px encode;
+// phones (shown at ~1.1x) keep the lighter 832px file.
+const VIDEO_SD = "/healvo-demo.mp4";
+const VIDEO_HD = "/healvo-demo-hd.mp4";
+const HD_QUERY = "(min-width: 768px)";
 const POSTER_WEBP = "/healvo-demo-poster.webp";
 const POSTER_JPG = "/healvo-demo-poster.jpg";
 
@@ -41,7 +47,7 @@ function HealvoIntroVideo() {
       {visible ? (
         <video
           ref={videoRef}
-          src="/healvo-demo.mp4"
+          src={window.matchMedia(HD_QUERY).matches ? VIDEO_HD : VIDEO_SD}
           poster={POSTER_WEBP}
           autoPlay
           loop
