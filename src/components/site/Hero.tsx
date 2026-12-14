@@ -59,9 +59,9 @@ export function Hero() {
               style={{ animationDelay: "320ms" }}
             >
               {[
-                ["Websites", "Design + build"],
-                ["Software", "CRM & internal tools"],
-                ["Automation", "Built into both"],
+                ["Websites", "Designed to win customers"],
+                ["Software", "Any software, built to fit"],
+                ["Automation", "Repetitive tasks, handled"],
                 ["AI systems", "Agents that do real work"],
               ].map(([t, s], i) => (
                 <div

@@ -1,0 +1,1 @@
+import{E as e}from"./index-DHcBatbu.js";import{r as t}from"./Reveal-BK-XPLWW.js";import{t as n}from"./WhatWeBuild-5DuYaGZN.js";var r=e();function i(){return(0,r.jsxs)(`div`,{className:`min-h-screen bg-ivory`,children:[(0,r.jsx)(t,{solid:!0}),(0,r.jsx)(`main`,{children:(0,r.jsx)(n,{headingLevel:`h1`})})]})}export{i as component};
