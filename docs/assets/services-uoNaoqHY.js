@@ -1,1 +1,0 @@
-import{E as e}from"./index-l2ey3d0G.js";import{r as t}from"./Reveal-CSePyPnh.js";import{t as n}from"./WhatWeBuild-C48JoidB.js";var r=e();function i(){return(0,r.jsxs)(`div`,{className:`min-h-screen bg-ivory`,children:[(0,r.jsx)(t,{solid:!0}),(0,r.jsx)(`main`,{children:(0,r.jsx)(n,{headingLevel:`h1`})})]})}export{i as component};

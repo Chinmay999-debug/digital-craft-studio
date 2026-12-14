@@ -7,7 +7,7 @@ const title = "SaaS | Startup Setup";
 const description =
   "SaaS products built by Startup Setup, a digital product studio. Start with Healvo, dental clinic management software.";
 const siteUrl = "https://startupsetup.in/saas/";
-const ogImage = "https://startupsetup.in/og-image.png";
+const ogImage = "https://startupsetup.in/og-image.jpg";
 
 export const Route = createFileRoute("/saas/")({
   head: () => ({

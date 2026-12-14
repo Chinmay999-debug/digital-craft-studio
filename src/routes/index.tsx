@@ -13,7 +13,7 @@ const description =
   "Startup Setup is a digital product studio building custom websites, business software, automation and AI-powered systems for growing businesses.";
 const origin = "https://startupsetup.in";
 const siteUrl = `${origin}/`;
-const ogImage = `${origin}/og-image.png`;
+const ogImage = `${origin}/og-image.jpg`;
 
 export const Route = createFileRoute("/")({
   head: () => ({

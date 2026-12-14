@@ -6,7 +6,7 @@ const title = "Services | Startup Setup";
 const description =
   "Custom business websites and custom software, with automation and AI built in, from Startup Setup, a digital product studio.";
 const siteUrl = "https://startupsetup.in/services/";
-const ogImage = "https://startupsetup.in/og-image.png";
+const ogImage = "https://startupsetup.in/og-image.jpg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
